@@ -100,12 +100,14 @@ export function MobileMenu({ items }: { items: readonly NavItem[] }) {
                         onClick={() => setOpen(false)}
                         className={cn(
                           "flex min-h-14 items-center justify-between border-b border-line font-display text-h2",
-                          active ? "text-accent" : "text-fg",
+                          active ? "text-accent-soft" : "text-fg",
                         )}
                       >
                         {item.label}
                         {active ? (
-                          <span className="font-mono text-label text-accent uppercase">aktiv</span>
+                          <span className="font-mono text-label text-accent-soft uppercase">
+                            aktiv
+                          </span>
                         ) : null}
                       </Link>
                     </m.li>

@@ -6,7 +6,7 @@ import type { SiteConfig } from "@/types/site";
  * for "[" plus the text to find and replace them.
  */
 export const siteConfig = {
-  name: "[Kework Majarian]",
+  name: "Kework Majarian",
   role: "Webentwickler & SEO",
   headline: "Ich entwickle moderne Websites, die gut aussehen und gefunden werden.",
   description:
@@ -16,7 +16,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "de_DE",
 
-  email: "[deine@email.de]",
+  email: "kework.majarian@gmail.com",
   location: "[Stadt], Deutschland",
 
   socials: {

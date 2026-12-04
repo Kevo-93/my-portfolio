@@ -22,12 +22,12 @@ export function Header() {
       <Container className="flex h-16 items-center justify-between gap-6">
         <Link
           href="/"
-          className="group inline-flex min-h-11 items-center gap-2 font-display text-xl"
+          className="group inline-flex min-h-11 items-center gap-2 font-display text-lg tracking-tight"
           aria-label={`${siteConfig.name} – zur Startseite`}
         >
           <span
             aria-hidden="true"
-            className="font-mono text-sm text-accent transition-transform duration-300 group-hover:-rotate-6"
+            className="font-mono text-sm text-accent-soft transition-transform duration-300 group-hover:-rotate-6"
           >
             {"</>"}
           </span>

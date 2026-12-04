@@ -25,12 +25,12 @@ export async function Footer() {
     <footer className="border-t border-line bg-surface-1">
       <Container className="grid gap-10 py-14 md:grid-cols-[1.6fr_1fr_1fr]">
         <div>
-          <p className="font-display text-2xl">{siteConfig.name}</p>
+          <p className="font-display text-2xl tracking-tight">{siteConfig.name}</p>
           <p className="mt-2 text-fg-muted">{siteConfig.role}</p>
           <p className="mt-1 text-sm text-fg-subtle">{siteConfig.location}</p>
           <a
             href={`mailto:${siteConfig.email}`}
-            className="mt-5 inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline"
+            className="mt-5 inline-flex min-h-11 items-center text-accent-soft underline-offset-4 hover:underline"
           >
             {siteConfig.email}
           </a>

@@ -32,7 +32,7 @@ export function Timeline({ entries }: { entries: readonly ExperienceEntry[] }) {
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-fg-subtle">
             <span>{entry.period}</span>
             <span aria-hidden="true">·</span>
-            <span className="text-accent uppercase">{typeLabels[entry.type]}</span>
+            <span className="text-accent-soft uppercase">{typeLabels[entry.type]}</span>
           </p>
 
           <h3 className="mt-2 font-display text-h3">{entry.title}</h3>

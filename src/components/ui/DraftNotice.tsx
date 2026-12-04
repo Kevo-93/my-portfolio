@@ -9,9 +9,9 @@ export function DraftNotice({ children }: { children: ReactNode }) {
   return (
     <div
       role="note"
-      className="mb-12 flex gap-3 rounded-lg border border-warm/40 bg-warm/10 p-5 text-sm text-fg"
+      className="mb-12 flex gap-3 rounded-lg border border-warning/40 bg-warning/10 p-5 text-sm text-fg"
     >
-      <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-warm" />
+      <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-warning" />
       <div>{children}</div>
     </div>
   );

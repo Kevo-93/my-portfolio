@@ -15,7 +15,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const hiddenTechCount = project.technologies.length - visibleTech.length;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface-2 shadow-card transition-[transform,border-color,background-color] duration-300 ease-out hover:-translate-y-1 hover:border-line-strong hover:bg-surface-3 has-[a:focus-visible]:border-accent/60">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface-2 shadow-card transition-[transform,border-color,background-color] duration-300 ease-out hover:-translate-y-1 hover:border-line-accent hover:bg-surface-3 hover:shadow-glow-sm has-[a:focus-visible]:border-accent">
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-surface-1">
         {cover ? (
           <Image

@@ -11,5 +11,5 @@ type SectionLabelProps = {
 export function SectionLabel({ index, children, className }: SectionLabelProps) {
   const text = index ? `// ${index} — ${children}` : `// ${children}`;
 
-  return <p className={cn("font-mono text-label text-accent uppercase", className)}>{text}</p>;
+  return <p className={cn("font-mono text-label text-accent-soft uppercase", className)}>{text}</p>;
 }
