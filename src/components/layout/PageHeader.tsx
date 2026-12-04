@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { PointerGlow } from "@/components/animations/PointerGlow";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
 import { Container } from "./Container";
@@ -23,7 +24,7 @@ export function PageHeader({ label, title, intro, children }: PageHeaderProps) {
       className="relative isolate overflow-hidden border-b border-line"
     >
       <div aria-hidden="true" className="absolute inset-0 -z-10 dot-grid fade-mask opacity-70" />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-80 pointer-glow" />
+      <PointerGlow className="-z-10 opacity-80" />
 
       <Container className="pt-16 pb-14 md:pt-24 md:pb-20">
         <SectionLabel className="animate-fade-up">{label}</SectionLabel>

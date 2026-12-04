@@ -24,8 +24,8 @@ const lines: Token[][] = [
 ];
 
 const tokenClass: Record<NonNullable<Token["kind"]>, string> = {
-  keyword: "text-accent",
-  string: "text-warm",
+  keyword: "text-accent-soft",
+  string: "text-ice",
   comment: "text-fg-subtle",
   punct: "text-fg-muted",
 };

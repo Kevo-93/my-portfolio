@@ -29,7 +29,7 @@ export function SkillsOverview() {
 
           return (
             <Reveal as="li" key={category.id} delay={index * 0.05}>
-              <div className="flex h-full flex-col rounded-lg border border-line bg-surface-2 p-5 transition-colors duration-300 hover:border-line-strong">
+              <div className="flex h-full flex-col rounded-lg border border-line bg-surface-2 p-5 transition-colors duration-300 hover:border-line-accent">
                 <Icon aria-hidden="true" className="size-5 text-accent" />
                 <h3 className="mt-4 font-medium">{category.title}</h3>
                 <p className="mt-1 text-sm text-fg-muted">{category.description}</p>
@@ -53,7 +53,7 @@ export function SkillsOverview() {
         <Reveal as="li" delay={skillCategories.length * 0.05}>
           <Link
             href="/kenntnisse"
-            className="group flex h-full min-h-40 flex-col justify-between rounded-lg border border-dashed border-line-strong p-5 transition-colors duration-300 hover:border-accent/50 hover:bg-surface-2"
+            className="group flex h-full min-h-40 flex-col justify-between rounded-lg border border-dashed border-line-strong p-5 transition-colors duration-300 hover:border-line-accent hover:bg-surface-2"
           >
             <span className="font-mono text-label text-fg-subtle uppercase">{"// mehr"}</span>
             <span className="flex items-center justify-between gap-3 font-medium">

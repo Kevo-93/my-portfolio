@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   DESIGN TOKENS
+   DESIGN TOKENS – "Licht durch Daten"
    Every colour, font, radius and shadow of the site is defined here.
    Tailwind v4 turns each token into utility classes automatically, e.g.
    --color-canvas  →  bg-canvas, text-canvas, border-canvas
@@ -13,47 +13,58 @@
    "inline" is needed because they are only known at runtime. */
 @theme inline {
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-display: var(--font-bricolage), var(--font-instrument-sans), ui-sans-serif, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
 @theme {
-  /* --- Surfaces (dark, slightly cool) ---------------------------------- */
-  --color-canvas: #0a0c10; /* page background */
-  --color-surface-1: #0f1217; /* sections, footer */
-  --color-surface-2: #151922; /* cards */
-  --color-surface-3: #1c2130; /* hovered / raised cards */
+  /* --- Surfaces: Deep Charcoal → Graphite ------------------------------ */
+  --color-canvas: #111318; /* Deep Charcoal – page background */
+  --color-surface-1: #161a21; /* sections, footer */
+  --color-surface-2: #1d222b; /* Graphite – cards */
+  --color-surface-3: #262c37; /* hovered / raised cards */
 
   /* --- Lines ------------------------------------------------------------ */
-  --color-line: rgb(255 255 255 / 0.06);
-  --color-line-strong: rgb(255 255 255 / 0.12);
+  --color-line: rgb(255 255 255 / 0.07);
+  --color-line-strong: rgb(255 255 255 / 0.13);
+  --color-line-accent: rgb(57 120 255 / 0.45); /* blue hover borders */
 
-  /* --- Text (all pass WCAG AA on every surface) ------------------------- */
-  --color-fg: #e8eaed; /* primary text      ~16:1 */
-  --color-fg-muted: #9aa1ad; /* secondary text    ~7.5:1 */
-  --color-fg-subtle: #838a96; /* labels, meta text ~5.6:1 */
+  /* --- Text (WCAG AA on every surface) ---------------------------------- */
+  --color-fg: #ffffff; /* primary text      14–18:1 */
+  --color-fg-muted: #b5bac5; /* secondary text    7–9.5:1 */
+  --color-fg-subtle: #9097a5; /* labels, meta text 4.8–6.3:1 */
 
-  /* --- Accents ---------------------------------------------------------- */
-  --color-accent: #6ee7c8; /* mint: links, focus, highlights */
-  --color-accent-strong: #34d3ad; /* hover state */
-  --color-accent-fg: #04241c; /* text ON accent buttons (~11:1) */
-  --color-warm: #f5b86b; /* amber: used rarely */
+  /* --- Electric Blue: the main accent ----------------------------------- *
+   * Split by job so every use stays readable:
+   *   accent        lines, icons, borders, focus ring, light   (non-text)
+   *   accent-soft   accent-coloured TEXT (labels, links)        5.2–6.9:1
+   *   accent-strong button fills with white text                5.0:1
+   * ---------------------------------------------------------------------- */
+  --color-accent: #3978ff; /* Electric Blue */
+  --color-accent-soft: #6b9bff;
+  --color-accent-strong: #2f66e8;
+  --color-accent-deep: #2a5cd6; /* button hover */
+  --color-accent-fg: #ffffff; /* text ON accent buttons */
 
-  /* --- Fluid type scale (scales smoothly from 375px to 1920px) ---------- */
-  --text-display: clamp(2.5rem, 1.6rem + 4.5vw, 5.5rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.02em;
+  --color-ice: #72c7ff; /* Ice Blue – sparingly: highlights, light edges */
+  --color-warning: #f5b86b; /* only for "draft" notices */
 
-  --text-h1: clamp(2.125rem, 1.6rem + 2.6vw, 3.75rem);
-  --text-h1--line-height: 1.08;
-  --text-h1--letter-spacing: -0.015em;
+  /* --- Fluid type scale (375px → 1920px) -------------------------------- */
+  --text-display: clamp(2.6rem, 1.45rem + 4.6vw, 6.25rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.045em;
 
-  --text-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
-  --text-h2--line-height: 1.12;
-  --text-h2--letter-spacing: -0.01em;
+  --text-h1: clamp(2.25rem, 1.55rem + 2.9vw, 4.25rem);
+  --text-h1--line-height: 1.02;
+  --text-h1--letter-spacing: -0.04em;
 
-  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --text-h3--line-height: 1.25;
+  --text-h2: clamp(1.8rem, 1.4rem + 1.7vw, 3rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.03em;
+
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+  --text-h3--line-height: 1.22;
+  --text-h3--letter-spacing: -0.015em;
 
   --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
   --text-lead--line-height: 1.6;
@@ -65,11 +76,12 @@
   /* --- Radius ----------------------------------------------------------- */
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-lg: 18px;
 
-  /* --- Shadows ---------------------------------------------------------- */
-  --shadow-glow: 0 0 0 1px rgb(110 231 200 / 0.25), 0 8px 40px -12px rgb(110 231 200 / 0.35);
-  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -24px rgb(0 0 0 / 0.6);
+  /* --- Shadows & light -------------------------------------------------- */
+  --shadow-glow-sm: 0 6px 24px -10px rgb(57 120 255 / 0.65);
+  --shadow-glow: 0 0 0 1px rgb(57 120 255 / 0.35), 0 10px 44px -12px rgb(57 120 255 / 0.55);
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.05) inset, 0 24px 48px -28px rgb(0 0 0 / 0.7);
 
   /* --- Motion ----------------------------------------------------------- */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -80,6 +92,8 @@
   --animate-rise: rise 0.9s var(--ease-out-expo) both;
   --animate-fade-up: fade-up 0.8s var(--ease-out-expo) both;
   --animate-page-in: page-in 0.5s var(--ease-out-expo) both;
+  --animate-word-in: word-in 0.9s var(--ease-out-expo) both;
+  --animate-scroll-cue: scroll-cue 2.2s var(--ease-out-expo) infinite;
 
   @keyframes rise {
     from {
@@ -101,6 +115,27 @@
     }
   }
 
+  /* headline words slide up out of their mask */
+  @keyframes word-in {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  /* small line in the "Scrollen" hint */
+  @keyframes scroll-cue {
+    0% {
+      transform: translateY(-100%);
+    }
+    60%,
+    100% {
+      transform: translateY(300%);
+    }
+  }
+
   @keyframes page-in {
     from {
       transform: translateY(8px);
@@ -117,7 +152,7 @@
 
 /* Subtle dot grid ("data field") used in the hero and project placeholders */
 @utility dot-grid {
-  background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(255 255 255 / 0.075) 1px, transparent 1px);
   background-size: 26px 26px;
 }
 
@@ -126,13 +161,52 @@
   mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%);
 }
 
-/* Soft mint glow; position is updated by <PointerGlow /> on desktop */
+/* Soft Electric-Blue light; position is updated by <PointerGlow /> on desktop.
+   A faint Ice-Blue core gives the light a brighter centre. */
 @utility pointer-glow {
-  background: radial-gradient(
-    560px circle at var(--glow-x, 78%) var(--glow-y, 18%),
-    rgb(110 231 200 / 0.11),
-    transparent 65%
+  background:
+    radial-gradient(
+      220px circle at var(--glow-x, 78%) var(--glow-y, 18%),
+      rgb(114 199 255 / 0.08),
+      transparent 70%
+    ),
+    radial-gradient(
+      620px circle at var(--glow-x, 78%) var(--glow-y, 18%),
+      rgb(57 120 255 / 0.16),
+      transparent 65%
+    );
+}
+
+/* ---- Hero layers ------------------------------------------------------ */
+
+/* Visible immediately and the fallback when WebGL is unavailable */
+@utility hero-fallback-light {
+  background:
+    radial-gradient(42% 55% at 78% 48%, rgb(57 120 255 / 0.22), transparent 70%),
+    radial-gradient(60% 50% at 95% 0%, rgb(57 120 255 / 0.14), transparent 70%);
+}
+
+/* The WebGL canvas fades into the page at the bottom – no hard edge */
+@utility hero-canvas-fade {
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+
+/* Calms the area behind the text on large screens */
+@utility hero-scrim {
+  background: linear-gradient(
+    90deg,
+    rgb(17 19 24 / 0.72) 0%,
+    rgb(17 19 24 / 0.38) 38%,
+    transparent 62%
   );
+}
+
+/* Accent text with a light falloff from Electric Blue to Ice Blue */
+@utility light-text {
+  background-image: linear-gradient(100deg, var(--color-accent-soft) 10%, var(--color-ice) 90%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
 /* ==========================================================================
@@ -147,6 +221,12 @@
 
   body {
     @apply bg-canvas font-sans text-fg antialiased;
+    /* A faint blue light falling in from the top-right, so the page is
+       never a flat black surface. Scrolls with the page (cheap to paint). */
+    background-image:
+      radial-gradient(1100px 620px at 85% -8%, rgb(57 120 255 / 0.1), transparent 62%),
+      radial-gradient(900px 520px at -10% 30%, rgb(57 120 255 / 0.04), transparent 60%);
+    background-repeat: no-repeat;
   }
 
   /* German has long compound words ("Anwendungsentwicklung").
@@ -165,6 +245,12 @@
     text-wrap: pretty;
   }
 
+  /* Headlines in the display font are semi-bold by default.
+     In the base layer, so a class like font-medium can still override it. */
+  .font-display {
+    font-weight: 600;
+  }
+
   /* Visible keyboard focus everywhere (accessibility) */
   :focus-visible {
     outline: 2px solid var(--color-accent);
@@ -173,7 +259,7 @@
   }
 
   ::selection {
-    background: rgb(110 231 200 / 0.25);
+    background: rgb(57 120 255 / 0.4);
     color: var(--color-fg);
   }
 }

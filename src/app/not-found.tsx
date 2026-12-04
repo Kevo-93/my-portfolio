@@ -20,11 +20,11 @@ export default function NotFound() {
 
         <pre className="mt-8 max-w-xl overflow-x-auto rounded-lg border border-line bg-surface-1 p-5 font-mono text-[13px] leading-relaxed sm:text-sm">
           <code>
-            <span className="text-accent">SELECT</span> * <span className="text-accent">FROM</span>{" "}
-            seiten
+            <span className="text-accent-soft">SELECT</span> *{" "}
+            <span className="text-accent-soft">FROM</span> seiten
             {"\n"}
-            <span className="text-accent">WHERE</span> url ={" "}
-            <span className="text-warm">:diese_url</span>;{"\n\n"}
+            <span className="text-accent-soft">WHERE</span> url ={" "}
+            <span className="text-ice">:diese_url</span>;{"\n\n"}
             <span className="text-fg-subtle">{"-- 0 Zeilen gefunden"}</span>
           </code>
         </pre>

@@ -10,13 +10,13 @@ type Icon = "arrow" | "external" | "none";
 
 const base =
   "group inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap " +
-  "transition-[background-color,border-color,color,transform] duration-200 ease-out " +
+  "transition-[background-color,border-color,color,transform,box-shadow] duration-200 ease-out " +
   "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-accent text-accent-fg hover:bg-accent-strong",
+  primary: "bg-accent-strong text-accent-fg shadow-glow-sm hover:bg-accent-deep hover:shadow-glow",
   secondary:
-    "border border-line-strong bg-surface-2 text-fg hover:border-accent/40 hover:bg-surface-3",
+    "border border-line-strong bg-surface-2 text-fg hover:border-line-accent hover:bg-surface-3",
   ghost: "text-fg-muted hover:text-fg",
 };
 
