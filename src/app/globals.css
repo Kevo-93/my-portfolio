@@ -48,6 +48,8 @@
 
   --color-ice: #72c7ff; /* Ice Blue – sparingly: highlights, light edges */
   --color-warning: #f5b86b; /* only for "draft" notices */
+  --color-danger: #ff8a8a; /* form errors (7:1 on Graphite) */
+  --color-success: #5ee0a1; /* success state */
 
   /* --- Fluid type scale (375px → 1920px) -------------------------------- */
   --text-display: clamp(2.6rem, 1.45rem + 4.6vw, 6.25rem);
@@ -94,6 +96,9 @@
   --animate-page-in: page-in 0.5s var(--ease-out-expo) both;
   --animate-word-in: word-in 0.9s var(--ease-out-expo) both;
   --animate-scroll-cue: scroll-cue 2.2s var(--ease-out-expo) infinite;
+  --animate-float: float 14s ease-in-out infinite;
+  --animate-caret: caret 1.1s steps(1) infinite;
+  --animate-glow-pulse: glow-pulse 2.8s ease-in-out infinite;
 
   @keyframes rise {
     from {
@@ -133,6 +138,35 @@
     60%,
     100% {
       transform: translateY(300%);
+    }
+  }
+
+  /* slowly drifting light orbs */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(4%, -6%, 0) scale(1.08);
+    }
+  }
+
+  /* blinking terminal caret */
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* soft breathing glow on the send button */
+  @keyframes glow-pulse {
+    0%,
+    100% {
+      box-shadow: 0 6px 24px -10px rgb(57 120 255 / 0.55);
+    }
+    50% {
+      box-shadow: 0 10px 40px -8px rgb(57 120 255 / 0.85);
     }
   }
 
@@ -199,6 +233,24 @@
     rgb(17 19 24 / 0.38) 38%,
     transparent 62%
   );
+}
+
+/* ---- Glass ------------------------------------------------------------ */
+
+/* Frosted glass panel. Falls back to an opaque surface where the
+   browser does not support backdrop-filter, so text stays readable. */
+@utility glass-panel {
+  background-color: rgb(29 34 43 / 0.55);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.08) inset,
+    0 40px 90px -45px rgb(0 0 0 / 0.85);
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background-color: var(--color-surface-2);
+  }
 }
 
 /* Accent text with a light falloff from Electric Blue to Ice Blue */

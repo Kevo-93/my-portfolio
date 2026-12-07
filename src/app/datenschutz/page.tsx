@@ -63,9 +63,13 @@ export default function PrivacyPage() {
           <h2>3. Kontaktformular und E-Mail</h2>
           <p>
             Wenn du mir über das Kontaktformular oder per E-Mail schreibst, verarbeite ich deine
-            Angaben (Name, E-Mail-Adresse, Betreff und Nachricht), um deine Anfrage zu beantworten.
-            Nach dem Absenden erhältst du eine automatische Eingangsbestätigung an die angegebene
-            E-Mail-Adresse.
+            Angaben, um deine Anfrage zu beantworten. Über das Kontaktformular sind das: Vorname,
+            Nachname, E-Mail-Adresse, Betreff und Nachricht sowie – nur wenn du sie freiwillig
+            angibst – deine Telefonnummer. Zusätzlich wird der Zeitpunkt des Absendens erfasst.
+          </p>
+          <p>
+            Nach dem Absenden kann dir eine automatische Eingangsbestätigung an die angegebene
+            E-Mail-Adresse gesendet werden. Sie enthält nicht den Text deiner Nachricht.
           </p>
           <p>
             Der E-Mail-Versand erfolgt über den Dienst Resend ([Anbieterangaben ergänzen]). Die
