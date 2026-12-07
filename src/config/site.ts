@@ -17,11 +17,12 @@ export const siteConfig = {
   locale: "de_DE",
 
   email: "kework.majarian@gmail.com",
-  location: "[Stadt], Deutschland",
+  location: "Wiesbaden, Deutschland",
 
   socials: {
-    github: "https://github.com/[dein-github-name]",
-    linkedin: "https://www.linkedin.com/in/[dein-linkedin-name]",
+    github: "https://github.com/Kevo-93",
+    // Leave empty to hide LinkedIn everywhere, e.g. "https://www.linkedin.com/in/dein-name"
+    linkedin: "",
   },
 
   nav: [

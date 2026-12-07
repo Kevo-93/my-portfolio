@@ -16,10 +16,11 @@ async function getCurrentYear() {
 export async function Footer() {
   const year = await getCurrentYear();
 
+  // Empty or [placeholder] links are not shown
   const socials = [
     { label: "GitHub", href: siteConfig.socials.github },
     { label: "LinkedIn", href: siteConfig.socials.linkedin },
-  ];
+  ].filter((social) => social.href.trim() !== "" && !social.href.includes("["));
 
   return (
     <footer className="border-t border-line bg-surface-1">
